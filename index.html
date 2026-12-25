@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The long trail</title>
+<meta name="claude:search" content="A scroll-animated website that tells a learning roadmap as a western journey, from HTML to AI system architect. A covered wagon rolls as you scroll, a canyon splits open, barn doors slide apart, and a sideways gallery shows illustrated stops with their topics. Plum, apricot and turquoise desert look. Similar to an interactive story or portfolio landing page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--night:#24102e;--dusk:#3d1a45;--bone:#fff1de;--apr:#ffb36b;--sun:#e63f26;--turq:#12a594;--slab:"Alfa Slab One",Rockwell,Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--bone);font:17px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--slab);font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
+p{margin:0}svg{display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:4px solid var(--turq);outline-offset:3px}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.w{width:min(1200px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:10px 26px;border-radius:99px;border:0;background:var(--sun);color:#fff;font-weight:700;text-decoration:none}
+.btn:hover{background:#c92f18}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{animation:spin 9s linear infinite;transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#load{position:fixed;inset:0;z-index:50;background:var(--sun);display:grid;place-items:center;pointer-events:none;animation:lift .7s 1.5s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes lift{to{transform:translateY(-101%);visibility:hidden}}
+#load svg{width:150px;animation:spin 1.6s cubic-bezier(.5,0,.3,1) infinite}
+@media (prefers-reduced-motion:reduce){#load{display:none}}
+#dust{position:fixed;inset:0;width:100%;height:100%;z-index:20;pointer-events:none}
+#hero{height:300vh}
+.half{position:absolute;inset:0;background:var(--apr);overflow:hidden;will-change:transform}
+.half:nth-child(2){clip-path:polygon(0 0,54% 0,49.5% 12%,55% 25%,47% 38%,53% 52%,46% 66%,52% 80%,48% 100%,0 100%)}
+.half:nth-child(3){clip-path:polygon(100% 0,53.9% 0,49.4% 12%,54.9% 25%,46.9% 38%,52.9% 52%,45.9% 66%,51.9% 80%,47.9% 100%,100% 100%)}
+.half>svg{position:absolute;inset:0;width:100%;height:100%}
+.word{position:absolute;inset:auto 0;top:15%;display:flex;justify-content:center;font:400 clamp(90px,27.5vw,58vh)/.95 var(--slab);color:var(--night);letter-spacing:-.01em}
+.word i{font-style:normal;animation:drop .9s calc(1.6s + var(--i)*.08s) cubic-bezier(.2,1.3,.4,1) backwards}
+.word .ai{color:#fff}
+@keyframes drop{from{transform:translateY(-120%) rotate(-12deg)}}
+.half .sub{position:absolute;left:max(20px,4vw);top:max(20px,4vh);max-width:21em;font-weight:600;color:var(--night)}
+.under{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:20px;background:radial-gradient(circle at 50% 120%,#6d2550,var(--night) 62%)}
+.under h2{font-size:clamp(40px,8.4vw,124px)}
+.under p{margin-top:18px;font-size:clamp(17px,1.6vw,22px)}
+</style>
+<div id="load" aria-hidden="true"><svg viewBox="-60 -60 120 120" fill="none" stroke="#fff1de" stroke-width="9"><circle r="50"/><circle r="11" fill="#fff1de"/><path stroke-width="6" d="M0-50V50M-50 0H50M-35-35L35 35M35-35L-35 35"/></svg></div>
+<canvas id="dust" aria-hidden="true"></canvas>
+<section id="hero"><div class="pin"><div class="under"><h2>18 stops.<br>185 topics.<br>One trail.</h2><p>From your first HTML page to designing AI systems.</p></div><div class="half"></div><div class="half" aria-hidden="true"></div></div></section>
+
+<style>
+.mq{background:var(--bone);color:var(--night);overflow:hidden;padding:clamp(28px,6vw,70px) 0 clamp(20px,4vw,40px);font:400 clamp(44px,9vw,124px)/1.12 var(--slab);white-space:nowrap}
+.mq div{width:max-content;will-change:transform}
+.mq span{margin-right:.35em}
+.mq span:nth-child(3n+2){color:var(--sun)}
+.mq div+div{color:transparent;-webkit-text-stroke:2px var(--night)}
+.mq div+div span:nth-child(3n+1){-webkit-text-stroke-color:var(--turq)}
+#why{background:var(--bone);color:var(--night);padding:clamp(40px,8vw,120px) 0}
+#say{font-size:clamp(27px,4.3vw,58px);line-height:1.2;font-weight:600;letter-spacing:-.02em;max-width:22em}
+#say span{opacity:.28}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(40px,7vw,90px);border-top:3px solid var(--night)}
+.nums div{padding:18px 14px 0 0}
+.nums b{display:block;font:400 clamp(44px,7.5vw,104px)/1 var(--slab);color:var(--sun)}
+@media(max-width:560px){.nums{grid-template-columns:1fr 1fr}}
+</style>
+<div class="mq" aria-hidden="true"><div id="m1"></div><div id="m2"></div></div>
+<section id="why"><div class="w">
+<p id="say">Nobody jumps to architect. You walk there, one small build at a time. First a page, then an app, then a server that stays up at night, then an AI you can trust. This is the whole road.</p>
+<div class="nums"><div><b data-n="18">18</b>stops on the map</div><div><b data-n="185">185</b>topics to learn</div><div><b data-n="58">58</b>course modules</div><div><b data-n="16">16</b>weeks to the first fork</div></div>
+</div></section>
+
+<style>
+#doors{height:220vh;background:var(--night)}
+.door{position:absolute;top:0;bottom:0;width:50.2%;will-change:transform}
+.door svg{width:100%;height:100%}
+.door.r{right:0}
+.in{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:20px;background:radial-gradient(circle at 50% 50%,#8a2f4e,var(--night) 66%)}
+.in h2{font-size:clamp(48px,12vw,180px);color:var(--apr)}
+.in p{max-width:30em;margin:18px auto 0}
+#stops{background:var(--night)}
+#track{display:flex;gap:clamp(16px,3vw,44px);align-items:center;padding:0 max(20px,5vw) 76px;height:100%;will-change:transform}
+.card{flex:none;width:min(72vw,47vh,420px);border:0;background:none;padding:0;text-align:start;display:block}
+.card:nth-child(odd){margin-top:7vh}
+.art{display:block;border-radius:18px;overflow:hidden;aspect-ratio:4/5;position:relative}
+.art svg{width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.8,.3,1)}
+.card:hover svg{transform:scale(1.07)}
+.card strong{display:block;font:400 clamp(25px,2.6vw,36px)/1.08 var(--slab);margin-top:14px}
+.card small{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:#e5c9d6;margin-top:6px}
+.card:hover strong{color:var(--apr)}
+.native #track{padding-bottom:0}
+.native .pin{height:auto;position:static;overflow-x:auto;scroll-snap-type:x mandatory;padding-block:30px 60px}
+.native .card{scroll-snap-align:center;margin-top:0!important}
+.native{height:auto!important}
+</style>
+<section id="doors"><div class="pin"><div class="in"><h2>The stops</h2><p>Fifteen places to learn before the road splits. Keep scrolling to ride past them. Click any stop to see its topics.</p></div><div class="door l"></div><div class="door r"></div></div></section>
+<section id="stops" aria-label="The first fifteen stops"><div class="pin"><div id="track"></div></div></section>
+
+<style>
+#fork{background:var(--turq);color:#06221e;padding:clamp(60px,9vw,130px) 0;overflow:hidden}
+#fork h2{font-size:clamp(44px,9vw,128px)}
+#fork .w>p{max-width:34em;margin-top:18px;font-size:19px;font-weight:500}
+.sign{position:relative;margin-top:50px;display:grid;gap:12px;padding-bottom:60px}
+.sign::before{content:"";position:absolute;left:50%;top:-14px;bottom:-140px;width:34px;margin-left:-17px;background:linear-gradient(90deg,#7a3d22 60%,#5b2a1c 60%);border-radius:8px 8px 0 0}
+.pl{position:relative;width:min(560px,92%);background:var(--bone);color:var(--night);padding:16px 54px 16px 26px;clip-path:polygon(0 0,calc(100% - 34px) 0,100% 50%,calc(100% - 34px) 100%,0 100%);will-change:transform}
+.pl:nth-child(odd){justify-self:end}
+.pl:nth-child(even){justify-self:start;clip-path:polygon(34px 0,100% 0,100% 100%,34px 100%,0 50%);padding:16px 26px 16px 54px}
+.pl h3{font-size:clamp(23px,3vw,34px)}
+.pl.me{background:var(--sun);color:#fff}
+#line{background:var(--bone);color:var(--night);padding:clamp(60px,9vw,120px) 0 20vh}
+#line h2.big{font-size:clamp(42px,8.4vw,120px);margin-bottom:40px}
+.stk{position:sticky;top:7vh;margin-bottom:60px;border-radius:26px;overflow:hidden;display:grid;grid-template-columns:1.15fr 1fr;height:min(620px,78vh);transform-origin:50% 0;will-change:transform;box-shadow:0 -10px 40px #24102e33}
+.stk>div{padding:clamp(20px,3.6vw,52px);display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.stk h3{font-size:clamp(32px,4.8vw,66px)}
+.stk ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:7px}
+.stk li{border:2px solid currentColor;border-radius:99px;padding:3px 13px;font-size:15px;font-weight:500}
+.stk .btn{margin-top:auto;align-self:start;background:var(--night)}
+.stk>svg{width:100%;height:100%}
+.stk:nth-of-type(1){background:var(--apr)}.stk:nth-of-type(2){background:var(--sun);color:#fff}.stk:nth-of-type(3){background:var(--night);color:var(--bone)}
+.stk:nth-of-type(3) .btn{background:var(--sun)}
+@media(max-width:760px){.stk{grid-template-columns:1fr;grid-template-rows:minmax(0,34%) 1fr;height:84vh}.stk>svg{order:-1}.stk li{font-size:13.5px;padding:2px 10px}}
+</style>
+<section id="fork"><div class="w"><h2>Here the road splits</h2><p>With 2 or 3 live projects you are a junior software engineer. Anyone can take any road from here. Yours is the red sign.</p><div class="sign" id="sign"></div></div></section>
+<section id="line"><div class="w"><h2 class="big">Your road goes higher</h2><div id="stack"></div></div></section>
+
+<style>
+#end{height:200vh;background:#f9d9a8}
+#end .pin{background:linear-gradient(#5fc4b8,#ffe0b0 70%);color:var(--night)}
+#end .pin>svg{position:absolute;inset:0;width:100%;height:100%}
+#end .t{position:relative;padding-top:12vh}
+#end h2{font-size:clamp(44px,9vw,132px)}
+#end .t p{max-width:27em;margin:16px 0 24px;font-weight:600}
+footer{background:var(--sun);color:#fff;overflow:hidden;padding:50px 0 110px}
+footer .g{font:400 14vw/.95 var(--slab);text-align:center;white-space:nowrap}
+footer p{text-align:center;margin-bottom:20px}
+#bar{position:fixed;z-index:30;left:50%;bottom:14px;transform:translateX(-50%);width:min(560px,100% - 28px);background:var(--night);color:var(--bone);border-radius:99px;display:flex;align-items:center;gap:16px;padding:6px 24px 6px 6px;box-shadow:0 6px 26px #0006}
+#mb{min-height:44px;border:0;border-radius:99px;background:var(--sun);color:#fff;font-weight:700;padding:6px 20px}
+#rail{flex:1;height:44px;position:relative}
+#rail::before{content:"";position:absolute;left:0;right:0;bottom:9px;border-bottom:3px dotted var(--apr)}
+#wag{position:absolute;bottom:10px;left:0;width:46px;margin-left:-6px}
+#pc{font-weight:700;font-variant-numeric:tabular-nums;min-width:3em;text-align:end}
+dialog{border:0;padding:0;background:var(--bone);color:var(--night)}
+dialog::backdrop{background:#24102ecc}
+#menu{border-radius:24px;width:min(560px,100% - 28px);padding:26px}
+#menu a{display:block;font:400 clamp(26px,5vw,40px)/1.1 var(--slab);color:inherit;text-decoration:none;padding:9px 0}
+#menu a:hover{color:var(--sun)}
+#info{margin:0 0 0 auto;height:100%;max-height:100%;width:min(560px,100%);overflow:auto}
+#info .h{height:230px;overflow:hidden}#info .h svg{width:100%;height:auto;margin-top:-38%}
+#info .b{padding:24px}
+#info h2{font-size:42px}#info h3{font-size:22px;margin:26px 0 6px;color:var(--sun)}
+#info dt{font-weight:700;margin-top:12px}#info dd{margin:0}
+#info em{font-style:normal;font-weight:500;color:#7d4a63}
+.x{position:sticky;top:12px;float:right;margin:12px;z-index:2;min-height:44px;border:0;border-radius:99px;background:var(--night);color:#fff;font-weight:700;padding:6px 20px}
+#info .x{float:none;display:block;margin:12px 12px -56px auto}
+.still #hero .pin{display:flex;flex-direction:column}.still .under{order:1}
+.still #hero,.still #doors,.still #end{height:auto}.still .half:nth-child(3),.still .door,.still #dust{display:none}
+.still .half:nth-child(2){clip-path:none;position:relative;height:100vh}.still #hero .pin{height:auto;position:static}.still .under{position:relative;min-height:70vh}
+.still #say span{opacity:1}.still .stk{position:relative;top:0}
+</style>
+<section id="end"><div class="pin"><svg id="dawn" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle id="rise" cx="980" cy="470" r="150" fill="#e63f26"/>
+<path fill="#c9786a" d="M0 640L210 470L330 560L560 330L720 500L900 390L1120 570L1290 470L1440 580V900H0z"/>
+<path fill="#fff1de" d="M560 330L500 390L540 380L566 410L592 382L640 412z"/>
+<path fill="#8a3a50" d="M0 720L180 640H330L380 700H640L700 610H850L905 700H1180L1240 640H1440V900H0z"/>
+<path fill="#24102e" d="M0 800Q360 730 760 790T1440 760V900H0z"/>
+<path fill="none" stroke="#ffb36b" stroke-width="9" stroke-dasharray="26 20" d="M690 900Q760 830 900 800T1010 700"/></svg>
+<div class="t w"><h2>The first mile is&nbsp;HTML</h2><p>Every architect started with one simple page. Open the roadmap and tick your first topic.</p><a class="btn" href="roadmap.html">Open the roadmap</a></div></div></section>
+<footer><p>Drawn and coded for one trail, from HTML to AI system architect.</p><div class="g">ARCHITECT</div></footer>
+<nav id="bar" aria-label="Page"><button id="mb">Menu</button><div id="rail" aria-hidden="true"><svg id="wag" viewBox="0 0 230 150"></svg></div><span id="pc">0%</span></nav>
+<dialog id="menu" aria-label="Menu"><button class="x" data-c>Close</button><a href="#hero">Start</a><a href="#why">Why this road</a><a href="#stops">The stops</a><a href="#fork">The fork</a><a href="#line">AI architect road</a><a href="#end">First mile</a></dialog>
+<dialog id="info" aria-labelledby="it"></dialog>
+
+<script src="data.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),still=matchMedia("(prefers-reduced-motion:reduce)").matches,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+if(still)document.body.classList.add("still");
+const wheel=(x,y,r,c="#5b2a1c")=>`<g transform="translate(${x} ${y})"><g class="wh" fill="none" stroke="${c}" stroke-width="${r/6}"><circle r="${r}"/><path d="M0-${r}V${r}M-${r} 0H${r}M-${r*.7}-${r*.7}L${r*.7} ${r*.7}M${r*.7}-${r*.7}L-${r*.7} ${r*.7}"/></g><circle r="${r/4}" fill="${c}"/></g>`;
+const wagon=`<path fill="#fff1de" d="M30 78Q18 8 62 14Q115 26 170 12Q212 8 200 78z"/><path fill="#e3b98f" d="M150 17Q168 50 160 78H200Q212 8 170 12z"/><path fill="none" stroke="#c98f63" stroke-width="3" d="M75 18Q64 50 72 78M116 21Q108 50 114 78"/><path fill="#a34a26" d="M20 76H212L200 108H32z"/><path fill="#7a3d22" d="M27 94H206L200 108H32z"/>${wheel(62,112,30,"#ffb36b")}${wheel(168,112,30,"#ffb36b")}`;
+$("wag").innerHTML=wagon;
+const cactus=(x,y,s,c)=>`<path transform="translate(${x} ${y}) scale(${s})" fill="none" stroke="${c}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" d="M0 0V-130M0-45H-38V-88M0-62H36V-108"/>`;
+// Hero: drawn twice, one copy per canyon wall
+const hero=`<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="sk" x2="0" y2="1"><stop stop-color="#ff9d5c"/><stop offset=".8" stop-color="#ffd9a0"/></linearGradient></defs><path fill="url(#sk)" d="M0 0H1440V900H0z"/><circle class="su" cx="830" cy="400" r="290" fill="#e63f26"/></svg><p class="sub">A learning road for one future AI system architect. Scroll to ride.</p><div class="word" aria-hidden="true">${[..."TRAIL"].map((c,i)=>`<i style="--i:${i}"${i==2||i==3?' class="ai"':""}>${c}</i>`).join("")}</div><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice"><g class="p1"><path fill="#d9694a" d="M-80 640L30 520H230L275 600H420L455 640H980L1010 560L1040 500H1240L1290 610H1540V900H-80z"/><path fill="#c25340" d="M190 520H230L275 600H420L455 640H330L250 600zM1200 500H1240L1290 610H1380L1250 590z"/></g><g class="p2"><path fill="#8a2f4e" d="M-80 720L60 650H190L240 700H560L610 740H900L960 670H1130L1180 720H1540V900H-80z"/></g><path fill="#4a1b42" d="M0 770Q420 720 820 775T1440 750V900H0z"/>${cactus(180,800,1,"#24102e")}${cactus(1290,790,.75,"#24102e")}<g class="wg"><g transform="translate(0 655) scale(1.05)">${wagon}<path stroke="#24102e" stroke-width="6" stroke-linecap="round" fill="none" d="M205 100H262"/></g></g><path fill="#24102e" d="M0 835Q380 790 760 832T1440 812V900H0z"/></svg>`;
+document.querySelectorAll(".half").forEach(h=>h.innerHTML=hero);
+$("hero").insertAdjacentHTML("afterbegin",'<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">The long trail: from HTML to AI system architect</h1>');
+document.querySelectorAll(".door").forEach(d=>d.innerHTML=`<svg viewBox="0 0 700 900" preserveAspectRatio="none"><path fill="#a33220" d="M0 0H700V900H0z"/><path stroke="#7f2417" stroke-width="5" d="${[1,2,3,4,5,6].map(i=>`M${i*100} 0V900`).join("")}"/><path fill="none" stroke="#fff1de" stroke-width="34" d="M17 17H683V883H17zM17 450H683M17 17L683 450M683 17L17 450M17 450L683 883M683 450L17 883"/></svg>`);
+// One drawn scene per stop. Ground line is y=400 in a 400x500 frame.
+const B="#5b2a1c",N="#24102e",W="#fff1de",R="#e63f26",T="#12a594",A="#ffb36b";
+const O={
+html:`<path fill="none" stroke="${B}" stroke-width="13" stroke-linejoin="round" d="M95 400V265L200 175L305 265V400M95 265H305M165 400V320H235V400M200 175V265"/><path stroke="${B}" stroke-width="6" d="M95 330H165M235 330H305M95 400L165 330M305 400L235 330"/>`,
+css:`<path fill="${T}" d="M95 265H305V400H95z"/><path fill="#0b7d70" d="M250 265H305V400H250z"/><path fill="${R}" d="M70 272L200 160L330 272z"/><path fill="${W}" d="M170 320H230V400H170zM112 292H152V332H112z"/><path fill="${A}" d="M250 292H288V332H250z"/><path fill="${W}" d="M318 360H362V400H318z"/><path fill="${R}" d="M318 360H362V374H350V386H340V374H318z"/>`,
+js:`<path fill="#ffd84d" d="M232 60L128 238H192L158 392L292 194H222L266 60z"/><path fill="#fff6c9" d="M232 60L128 238H150L245 60z"/>${cactus(330,400,.7,N)}${cactus(70,400,.5,N)}`,
+react:`<path fill="none" stroke="${B}" stroke-width="9" d="M150 400L190 190H210L250 400M160 345H240M170 290H230M180 240H220M160 345L230 290M240 345L170 290"/><g class="spin"><circle cx="200" cy="180" r="92" fill="none" stroke="${W}" stroke-width="5"/>${[0,45,90,135,180,225,270,315].map(a=>`<path fill="${W}" transform="rotate(${a} 200 180)" d="M196 170L184 94H216L204 170z"/>`).join("")}</g><circle cx="200" cy="180" r="13" fill="${R}"/>`,
+ts:`${[60,130,200,270,340].map(x=>`<path fill="${W}" d="M${x-17} 400V245L${x} 215L${x+17} 245V400z"/><path fill="#e3b98f" d="M${x+6} 225L${x+17} 245V400H${x+6}z"/>`).join("")}<path fill="${B}" d="M20 275H380V297H20zM20 345H380V367H20z"/>`,
+node:`<path stroke="${B}" stroke-width="10" d="M140 400L155 260M260 400L245 260M145 350H255M148 310L250 350M252 310L150 350"/><path fill="${T}" d="M120 145H280V265H120z"/><path fill="#0b7d70" d="M235 145H280V265H235z"/><path fill="${R}" d="M105 150L200 95L295 150z"/><path stroke="${W}" stroke-width="5" d="M120 180H280M120 230H280"/><path fill="none" stroke="${B}" stroke-width="12" d="M280 235H325V300"/><path stroke="#bff0ff" stroke-width="8" stroke-dasharray="12 9" d="M325 306V395"/>`,
+pg:`${[[120,400],[280,400],[200,290]].map(([x,y])=>`<path fill="#a34a26" d="M${x-55} ${y-100}Q${x-76} ${y-50} ${x-55} ${y}H${x+55}Q${x+76} ${y-50} ${x+55} ${y-100}z"/><path fill="#7a3d22" d="M${x+22} ${y-100}Q${x+38} ${y-50} ${x+22} ${y}H${x+55}Q${x+76} ${y-50} ${x+55} ${y-100}z"/><ellipse cx="${x}" cy="${y-100}" rx="55" ry="12" fill="#d98a4e"/><path fill="none" stroke="${W}" stroke-width="7" d="M${x-65} ${y-70}Q${x} ${y-54} ${x+65} ${y-70}M${x-64} ${y-28}Q${x} ${y-12} ${x+64} ${y-28}"/>`).join("")}`,
+saas:`<path fill="${R}" d="M25 235H135V400H25z"/><path fill="${T}" d="M135 170H265V400H135z"/><path fill="#8a2f4e" d="M265 215H375V400H265z"/><path fill="${N}" d="M15 225H140V243H15zM128 158H272V178H128zM258 205H385V223H258z"/><path fill="#ffe08a" d="M45 265H70V300H45zM90 265H115V300H90zM155 200H185V240H155zM215 200H245V240H215zM155 265H185V305H155zM215 265H245V305H215zM285 245H312V280H285zM330 245H357V280H330z"/><path fill="${N}" d="M62 335H98V400H62zM180 335H220V400H180zM302 325H338V400H302z"/>`,
+next:`<path fill="${W}" d="M70 190H330V400H70z"/><path fill="${N}" d="M58 150H342V205H58z"/><path fill="${A}" d="M95 170H305V185H95z"/>${[0,1,2,3,4,5].map(i=>`<path fill="${i%2?W:R}" stroke="${N}" stroke-width="2" d="M${64+i*45.5} 215H${109.5+i*45.5}V262A22 14 0 0 1 ${64+i*45.5} 262z"/>`).join("")}<path fill="#7fd6cb" d="M90 290H190V375H90z"/><path fill="${B}" d="M220 290H300V400H220z"/><path stroke="${W}" stroke-width="6" d="M100 360L150 300"/>`,
+docker:`<path fill="${T}" d="M70 210H165V300H70z"/><path fill="${R}" d="M165 210H260V300H165zM118 120H213V210H118z"/><path fill="${A}" d="M260 210H340V300H260z"/><path stroke="#0003" stroke-width="5" d="M94 210V300M118 210V300M142 210V300M189 210V300M213 210V300M237 210V300M142 120V210M166 120V210M190 120V210M284 210V300M312 210V300"/><path fill="${B}" d="M45 300H360V335H45z"/>${wheel(110,360,40,N)}${wheel(295,360,40,N)}`,
+py:`<path fill="none" stroke="#0b7d70" stroke-width="46" stroke-linecap="round" d="M75 385H300Q350 385 340 335T270 290H150Q95 285 105 230T190 185H235"/><path fill="none" stroke="#ffd84d" stroke-width="10" stroke-dasharray="6 26" d="M75 385H300Q350 385 340 335T270 290H150Q95 285 105 230T190 185H235"/><ellipse cx="258" cy="182" rx="46" ry="30" fill="${T}"/><circle cx="272" cy="172" r="7" fill="${N}"/><path fill="none" stroke="${R}" stroke-width="5" d="M302 186H328L340 176M328 186L340 196"/>`,
+ai:`<path fill="${R}" d="M200 60C95 60 75 175 165 262H235C325 175 305 60 200 60z"/><path fill="${W}" d="M200 60C145 70 140 180 183 262H217C260 180 255 70 200 60z"/><path fill="${T}" d="M200 60C182 90 182 190 194 262H206C218 190 218 90 200 60z"/><path stroke="${B}" stroke-width="4" d="M168 262L180 312M232 262L220 312"/><path fill="#a34a26" d="M172 312H228L222 352H178z"/>`,
+prod:`${[70,200,330].map(x=>`<path stroke="${B}" stroke-width="13" d="M${x} 400V150M${x-42} 180H${x+42}M${x-32} 218H${x+32}"/><path fill="${T}" d="M${x-40} 160H${x-26}V174H${x-40}zM${x+26} 160H${x+40}V174H${x+26}z"/>`).join("")}<path fill="none" stroke="${N}" stroke-width="4" d="M0 178Q20 190 37 165Q105 215 167 165Q235 215 297 165Q360 212 400 185M103 165Q170 205 233 165M233 165Q290 205 363 165"/><circle cx="135" cy="190" r="9" fill="#ffe08a"/><circle cx="265" cy="190" r="9" fill="#ffe08a"/>`,
+agentic:`<circle cx="200" cy="240" r="128" fill="#a34a26"/><circle cx="200" cy="240" r="108" fill="${W}"/><path fill="#a34a26" d="M184 92H216V120H184z"/><path stroke="${N}" stroke-width="6" d="M200 142V164M200 316V338M102 240H124M276 240H298"/><g transform="rotate(35 200 240)"><path fill="${R}" d="M200 152L222 240H178z"/><path fill="${N}" d="M200 328L222 240H178z"/></g><circle cx="200" cy="240" r="11" fill="${A}"/>`,
+aws:`<path fill="${W}" d="M90 250A55 55 0 0 1 110 146A78 78 0 0 1 256 130A62 62 0 0 1 320 250z"/><path fill="#e3b98f" d="M90 250Q200 222 320 250z"/><path stroke="${B}" stroke-width="7" d="M182 250V400M222 250V400M182 280H222M182 312H222M182 344H222M182 376H222"/><path fill="#ffffffaa" d="M20 330A24 24 0 0 1 60 315A28 28 0 0 1 110 330zM290 340A24 24 0 0 1 330 325A28 28 0 0 1 380 340z"/>`,
+aie:`<path stroke="${B}" stroke-width="12" stroke-linecap="round" d="M190 290L130 400M200 290L200 400M210 290L275 400"/><g transform="rotate(-32 200 270)"><path fill="${T}" d="M110 245H240V297H110z"/><path fill="#0b7d70" d="M110 280H240V297H110z"/><path fill="${N}" d="M240 235H322V307H240z"/><path fill="${A}" d="M88 254H110V288H88z"/></g><path fill="#fff" d="M320 60L330 90L360 100L330 110L320 140L310 110L280 100L310 90z"/>`,
+sr:`<path stroke="${B}" stroke-width="9" d="M40 280V400M110 280V400M180 280V400M250 280V400M320 280V400M390 280V400M0 280V400M40 280L110 400M110 280L40 400M180 280L250 400M250 280L180 400M320 280L390 400M390 280L320 400"/><path fill="${N}" d="M0 262H400V282H0z"/><path fill="${R}" d="M205 165H275V245H205z"/><path fill="${N}" d="M110 190H205V245H110zM128 145H150V190H128zM120 135H158V150H120zM198 152H284V168H198z"/><path fill="#ffe08a" d="M222 183H258V212H222z"/>${wheel(135,246,18,A)}${wheel(182,246,18,A)}${wheel(245,246,18,A)}<path fill="#ffffff99" d="M140 118A22 22 0 1 1 112 92A28 28 0 1 1 70 70A24 24 0 1 0 60 100Q100 120 140 118z"/>`,
+arch:`<path fill="#8a2f4e" d="M30 400L200 110L370 400z"/><path fill="#5d1f45" d="M200 110L370 400H230L255 300L205 240z"/><path fill="${W}" d="M200 110L148 200L180 186L204 214L226 184L252 200z"/><path stroke="${W}" stroke-width="7" d="M200 112V40"/><path fill="${R}" d="M203 40L268 60L203 82z"/><path fill="none" stroke="${A}" stroke-width="7" stroke-dasharray="14 11" d="M90 400Q190 370 150 320T225 250T200 205"/>`};
+const SKY=[["#ff9d5c","#ffe0b0"],["#ff8f70","#ffd39a"],["#5a2358","#e0567a"],["#5fc4b8","#ffe7bd"],["#ffb36b","#fff1de"],["#ff9d5c","#ffd9a0"],["#c9476a","#ffb98a"],["#2d1440","#a03a68"],["#5fc4b8","#ffe0b0"],["#ff9d5c","#ffe0b0"],["#ffc47d","#fff1de"],["#4fb7ad","#ffd9a0"],["#c9476a","#ffc38f"],["#3d1a45","#d1557a"],["#2f9f98","#ffd9a0"],["#24102e","#7d2c5e"],["#5fc4b8","#ffd9a0"],["#ff8f70","#ffe0b0"]];
+const scene=(k,i,fit="xMidYMid")=>{const [a,b]=SKY[i%18],x=60+(i*97)%280;return`<svg viewBox="0 0 400 500" preserveAspectRatio="${fit} slice" aria-hidden="true"><defs><linearGradient id="s${i}${fit}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset=".85" stop-color="${b}"/></linearGradient></defs><path fill="url(#s${i}${fit})" d="M0 0H400V500H0z"/><circle cx="${x}" cy="${120+(i*53)%90}" r="46" fill="${i%4==2||i==7||i==15?"#fff1de":"#ff6a45"}"/><path fill="#c25340" d="M-20 400L${20+(i*37)%60} 320H${110+(i*37)%60}L${140+(i*37)%60} 372H${230+(i*23)%60}L${250+(i*23)%60} 335H${330+(i*23)%50}L430 400z" opacity=".75"/><path fill="#4a1b42" d="M0 392Q200 378 400 394V500H0z"/>${O[k]}<path fill="#24102e" d="M0 432Q160 410 400 440V500H0z"/></svg>`};
+const names=s=>[...s[4],...s[5]].flatMap(g=>g[1]).map(x=>x.replace("~","").split("|")[0]);
+const L=S.filter(s=>s!="SPLIT"),first=L.slice(0,15),last=L.slice(15);
+const words=(a)=>{const h=a.map(t=>`<span>${t}</span>`).join("");return h+h};
+$("m1").innerHTML=words(["HTML","CSS","JavaScript","React","TypeScript","Node.js","PostgreSQL","Next.js","Docker"]);
+$("m2").innerHTML=words(["Python","LangGraph","pgvector","Redis","Lambda","Bedrock","Terraform","Kubernetes","RAG"]);
+$("say").innerHTML=$("say").textContent.split(" ").map(w=>`<span>${w}</span>`).join(" ");
+$("track").innerHTML=first.map((s,i)=>`<button class="card" data-i="${i}"><span class="art">${scene(s[0],i)}</span><strong>${s[1]}</strong><small><span>${s[3]}</span><span>${names(s).length} topics</span></small></button>`).join("");
+$("sign").innerHTML=P.map(([a,b],i)=>`<div class="pl${i==6?" me":""}"><h3>${a}</h3><p>${i==6?"Your road. It keeps climbing below.":b}</p></div>`).join("");
+$("stack").innerHTML=last.map((s,j)=>`<article class="stk"><div><p><b>${s[3]}</b></p><h3>${s[1]}</h3><ul>${names(s).slice(0,innerWidth<760?7:12).map(n=>`<li>${n}</li>`).join("")}</ul><button class="btn" data-i="${15+j}">See all ${names(s).length} topics</button></div>${scene(s[0],15+j,innerWidth<760?"xMidYMid":"xMidYMax")}</article>`).join("");
+// Details panel
+const openStop=i=>{const s=L[i];$("info").innerHTML=`<button class="x" data-c>Close</button><div class="h">${scene(s[0],i,"xMidYMin")}</div><div class="b"><h2 id="it">${s[1]}</h2><p>${s[2]}. ${s[3]}.</p>${[...s[4],...s[5]].map(([h,it])=>`<h3>${h}</h3><dl>${it.map(x=>{const o=x[0]=="~",[n,d]=x.slice(o).split("|");return`<dt>${n}${o?" <em>optional or later</em>":""}</dt><dd>${d}</dd>`}).join("")}</dl>`).join("")}</div>`;$("info").showModal();$("info").scrollTop=0};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-i]"),c=e.target.closest("[data-c]"),a=e.target.closest("a[href^='#']");
+ if(b)openStop(+b.dataset.i);if(c)c.closest("dialog").close();if(e.target.tagName=="DIALOG")e.target.close();
+ if(a){e.preventDefault();$("menu").close();scrollTo({top:$(a.hash.slice(1)).getBoundingClientRect().top+scrollY,behavior:still?"auto":"smooth"})}});
+$("mb").onclick=()=>$("menu").showModal();
+// Layout
+let vh,vw,pos={},over=0,stk=[...document.querySelectorAll(".stk")],pl=[...document.querySelectorAll(".pl")],sp=[...$("say").children],half=[...document.querySelectorAll(".half")],doors=[...document.querySelectorAll(".door")];
+const size=()=>{vh=innerHeight;vw=document.documentElement.clientWidth;const nat=still||vw<600;$("stops").classList.toggle("native",nat);
+ over=Math.max(0,$("track").scrollWidth-vw);$("stops").style.height=nat?"":over+vh+"px";$("track").style.transform="";
+ for(const i of["hero","why","doors","stops","fork","line","end"]){const r=$(i).getBoundingClientRect();pos[i]=[r.top+scrollY,r.height]}
+ cv.width=vw;cv.height=vh};
+const prog=i=>cl((y-pos[i][0])/Math.max(1,pos[i][1]-vh)),near=i=>y+vh>pos[i][0]-50&&y<pos[i][0]+pos[i][1]+50;
+$("track").addEventListener("focusin",e=>{const c=e.target.closest(".card");if(c&&!$("stops").classList.contains("native")&&c.matches(":focus-visible"))scrollTo(0,pos.stops[0]+cl((c.offsetLeft-vw*.3)/over)*over)});
+// Dust
+const cv=$("dust"),cx=cv.getContext("2d"),D=Array.from({length:32},(_,i)=>({x:Math.random(),y:Math.random(),r:2+Math.random()*4,s:.3+Math.random(),a:Math.random()*6,c:[A,R,T,"#d98a4e"][i%4]}));
+let y=scrollY,vel=0,m=0;
+const wh=[...document.querySelectorAll(".half .wh,#wag .wh")],set=(q,t)=>document.querySelectorAll(q).forEach(e=>e.setAttribute("transform",t));
+const draw=()=>{const ny=scrollY,d=(ny-y)*(still?1:.13);y=Math.abs(ny-y)<.4?ny:y+d;vel+=(d-vel)*.15;
+ const all=cl(y/(document.documentElement.scrollHeight-vh));$("wag").style.left=`calc(${all*100}% - ${all*40}px)`;$("pc").textContent=Math.round(all*100)+"%";
+ if(!still){
+ wh.forEach(w=>w.setAttribute("transform",`rotate(${y*.28})`));
+ if(near("hero")){const p=prog("hero"),q=cl((p-.42)/.5),e=q*q*(3-2*q);
+  set(".wg",`translate(${-120+p*1050} 0)`);set(".p1",`translate(${-p*46} 0)`);set(".p2",`translate(${-p*90} 0)`);set(".su",`translate(0 ${p*90})`);
+  half[0].style.transform=`translateX(${-e*62}%) rotate(${-e*7}deg)`;half[1].style.transform=`translateX(${e*62}%) rotate(${e*7}deg)`;
+  document.querySelector(".under h2").style.transform=`scale(${.8+.2*e})`}
+ m=(m+1.1+Math.abs(vel)*.5);const w1=$("m1").scrollWidth/2,w2=$("m2").scrollWidth/2,sk=cl(vel*.5,-14,14);
+ $("m1").style.transform=`translateX(${-(m%w1)}px) skewX(${-sk}deg)`;$("m2").style.transform=`translateX(${m*.8%w2-w2}px) skewX(${sk}deg)`;
+ if(near("why")){const f=cl((y+vh*.85-pos.why[0])/(vh*.95))*sp.length;sp.forEach((s,i)=>s.style.opacity=cl(f-i,.28,1))}
+ if(near("doors")){const p=cl((prog("doors")-.12)/.6),e=p*p*(3-2*p);doors[0].style.transform=`translateX(${-e*102}%)`;doors[1].style.transform=`translateX(${e*102}%)`;document.querySelector(".in h2").style.transform=`scale(${.7+.3*e})`}
+ if(near("stops")&&!$("stops").classList.contains("native"))$("track").style.transform=`translateX(${-prog("stops")*over}px)`;
+ if(near("fork"))pl.forEach((e,i)=>{const p=cl((y+vh-pos.fork[0]-vh*.35-i*70)/(vh*.35));e.style.transform=`translateX(${(1-p)*(i%2?-60:60)}px) rotate(${(1-p)*(i%2?-9:9)+(i%3-1)*1.6}deg)`});
+ if(near("line"))stk.forEach((e,i)=>{const n=stk[i+1];if(!n)return;const g=cl(1-(n.getBoundingClientRect().top-vh*.07)/(vh*.8));e.style.transform=`scale(${1-g*.07})`});
+ if(near("end")){$("rise").setAttribute("transform",`translate(0 ${(1-prog("end"))*330})`)}
+ cx.clearRect(0,0,vw,vh);for(const q of D){q.x+=(.0006*q.s);q.y+=.0005*Math.sin(q.a+=.01)-vel*.00006*q.s;if(q.x>1.02)q.x=-.02;q.y=(q.y+1)%1;cx.fillStyle=q.c;cx.beginPath();cx.ellipse(q.x*vw,q.y*vh,q.r,q.r*.45,q.a,0,7);cx.fill()}}
+ requestAnimationFrame(draw)};
+// Count up once
+if(!still){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const n=+e.target.dataset.n,t0=performance.now(),f=t=>{const p=cl((t-t0)/1100);e.target.textContent=Math.round(n*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}));document.querySelectorAll("[data-n]").forEach(e=>io.observe(e))}
+size();draw();
+const ro=new ResizeObserver(size);ro.observe(document.body);addEventListener("resize",size);document.fonts?.ready.then(size);
+}
+</script>
+</body>
+</html>
